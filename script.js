@@ -1,40 +1,59 @@
-// Confetti effect
-const canvas = document.getElementById('confetti');
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+const surprise = document.getElementById('surprise');
+const surpriseContent = document.getElementById('surprise-content');
+const confettiCanvas = document.getElementById('confetti');
+const ctx = confettiCanvas.getContext('2d');
+confettiCanvas.width = window.innerWidth;
+confettiCanvas.height = window.innerHeight;
 
-const confetti = [];
-for (let i = 0; i < 150; i++) {
-  confetti.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
+function openGift(num) {
+  let giftText = "";
+  if(num === 1) giftText = "🚗 Kamu dapat mobil-mobilan!";
+  if(num === 2) giftText = "🍫 Kamu dapat snack favorit!";
+  if(num === 3) giftText = "🎩 Kamu dapat topi ulang tahun!";
+  if(num === 4) giftText = "🍬 Kamu dapat banyak permen!";
+  surpriseContent.textContent = giftText;
+  surprise.classList.remove('hidden');
+  startConfetti();
+}
+
+function closeSurprise() {
+  surprise.classList.add('hidden');
+  stopConfetti();
+}
+
+// Confetti
+let confetti = [];
+function startConfetti() {
+  confetti = Array.from({length: 150}, () => ({
+    x: Math.random() * confettiCanvas.width,
+    y: Math.random() * confettiCanvas.height - confettiCanvas.height,
     r: Math.random() * 6 + 4,
     d: Math.random() * 100,
-    color: "hsl(" + Math.random() * 360 + ",100%,50%)",
+    color: `hsl(${Math.random()*360}, 100%, 50%)`,
     tilt: Math.floor(Math.random() * 10) - 10
-  });
+  }));
+  animateConfetti();
 }
 
-function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  confetti.forEach((c, i) => {
+let animationFrame;
+function animateConfetti() {
+  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  confetti.forEach(c => {
     ctx.beginPath();
     ctx.fillStyle = c.color;
-    ctx.fillRect(c.x, c.y, c.r, c.r);
-  });
-  update();
-}
-
-function update() {
-  confetti.forEach((c, i) => {
-    c.y += Math.cos(c.d) + 1 + c.r/2;
-    c.x += Math.sin(0);
-    if (c.y > canvas.height) {
-      c.x = Math.random() * canvas.width;
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI*2, true);
+    ctx.fill();
+    c.y += 2;
+    c.x += Math.sin(c.d);
+    if(c.y > confettiCanvas.height) {
       c.y = -10;
+      c.x = Math.random() * confettiCanvas.width;
     }
   });
+  animationFrame = requestAnimationFrame(animateConfetti);
 }
 
-setInterval(draw, 20);
+function stopConfetti() {
+  cancelAnimationFrame(animationFrame);
+  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+}

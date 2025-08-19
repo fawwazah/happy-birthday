@@ -1,27 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Happy Birthday!</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <div class="balloons">
-    <div class="balloon"></div>
-    <div class="balloon"></div>
-    <div class="balloon"></div>
-    <div class="balloon"></div>
+  <div class="card">
+    <h1>🎉 Happy 12th Birthday! 🎂</h1>
+    <p>Semoga selalu bahagia dan banyak rezeki 🎁</p>
+    <div class="photo">
+      <img src="foto.png" alt="Birthday Photo"/>
+    </div>
   </div>
 
-  <div class="card">
-    <h1>🎉 Happy 12th Birthday 🎂</h1>
-    <img src="foto.png" alt="Birthday Kid" class="photo">
-    <p>Semoga panjang umur, sehat selalu, dan semakin keren! 🎈</p>
+  <h2 class="choose-text">Pilih salah satu kado kamu 🎁</h2>
+  <div class="gifts">
+    <div class="gift" onclick="openGift(1)">🎁</div>
+    <div class="gift" onclick="openGift(2)">🎁</div>
+    <div class="gift" onclick="openGift(3)">🎁</div>
+    <div class="gift" onclick="openGift(4)">🎁</div>
+  </div>
+
+  <div id="surprise" class="surprise hidden">
+    <div id="surprise-content"></div>
+    <button onclick="closeSurprise()">Tutup</button>
   </div>
 
   <canvas id="confetti"></canvas>
-
   <script src="script.js"></script>
 </body>
 </html>
